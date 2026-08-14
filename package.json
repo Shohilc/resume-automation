@@ -1,0 +1,12 @@
+{
+  "name": "resume-automation",
+  "version": "2.0.0",
+  "description": "Local resume tailoring tool with web UI",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}

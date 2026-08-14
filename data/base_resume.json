@@ -1,0 +1,102 @@
+{
+  "personal": {
+    "name": "Shohil C",
+    "location": "Koppal, Karnataka, India",
+    "phone": "+91-7026689430",
+    "email": "cshohil300@gmail.com",
+    "linkedin": "linkedin.com/in/shohil-c-9905b6273",
+    "github": "github.com/Shohilc"
+  },
+  "summary": {
+    "base": "Full Stack Developer with hands-on experience building and deploying production-grade web applications using the MERN stack. Skilled in RESTful API design, authentication/security, and cloud deployment. Currently interning at KodNest, building scalable backend systems in an Agile team environment.",
+    "tags": ["full-stack", "mern", "rest-api", "auth", "cloud-deployment", "agile"]
+  },
+  "education": [
+    {
+      "degree": "Bachelor of Engineering in Computer Science & Engineering",
+      "institution": "Government Engineering College, Talakal, Karnataka",
+      "dates": "Dec 2022 – May 2026",
+      "detail": "CGPA: 8.2 / 10",
+      "location": "Karnataka, India"
+    }
+  ],
+  "experience": [
+    {
+      "id": "kodnest",
+      "title": "Full Stack Intern",
+      "org": "KodNest",
+      "location": "BTM Layout, Bengaluru",
+      "dates": "Feb 2026 – Jun 2026",
+      "bullets": [
+        {
+          "id": "kn1",
+          "text": "Collaborated in an Agile/Scrum team environment to build and maintain full-stack web application features.",
+          "tags": ["agile", "scrum", "teamwork", "full-stack"]
+        },
+        {
+          "id": "kn2",
+          "text": "Implemented RESTful APIs using Node.js and Express with integrated request validation and error-handling.",
+          "tags": ["node", "express", "rest-api", "backend", "validation", "error-handling"]
+        },
+        {
+          "id": "kn3",
+          "text": "Developed responsive frontends using React.js and Tailwind CSS to build reusable, cross-device UI components.",
+          "tags": ["react", "tailwind", "frontend", "responsive", "ui-components"]
+        },
+        {
+          "id": "kn4",
+          "text": "Wrote and executed manual test cases via Postman to validate backend API functionality before integration.",
+          "tags": ["postman", "testing", "qa", "api-testing"]
+        }
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "id": "hireware",
+      "name": "HireWare – Multi-Source SaaS Job Aggregation Platform",
+      "stack": ["React", "Node.js", "Express", "MongoDB"],
+      "links": {"demo": "hire-wave-new.vercel.app", "github": "https://github.com/Shohilc/hireware"},
+      "bullets": [
+        {"id": "hw1", "text": "Built and deployed a SaaS portal aggregating job listings from 5 platforms using Cheerio-based scrapers.", "tags": ["saas", "web-scraping", "cheerio", "data-aggregation"]},
+        {"id": "hw2", "text": "Automated data refreshes every 6 hours using node-cron with backend deduplication utilities.", "tags": ["automation", "node-cron", "cron-jobs", "deduplication"]},
+        {"id": "hw3", "text": "Integrated JWT/Google OAuth authentication for secure user access and session management.", "tags": ["jwt", "oauth", "authentication", "session-management", "security"]},
+        {"id": "hw4", "text": "Implemented structured backend error-logging for system stability and runtime observability.", "tags": ["error-logging", "observability", "backend", "monitoring"]}
+      ]
+    },
+    {
+      "id": "hospira",
+      "name": "Hospira – Hospital Management System",
+      "stack": ["React.js", "Node.js", "Express.js", "MySQL", "Tailwind CSS"],
+      "links": {"github": "https://github.com/Shohilc/hospital-managment"},
+      "bullets": [
+        {"id": "hp1", "text": "Engineered a full-stack clinical HMS to streamline patient registration, scheduling, and role-based doctor/patient views.", "tags": ["full-stack", "healthcare", "scheduling", "role-based-views"]},
+        {"id": "hp2", "text": "Designed and implemented Role-Based Access Control (RBAC) for secure, compartmentalized data access.", "tags": ["rbac", "security", "access-control"]},
+        {"id": "hp3", "text": "Architected a normalized MySQL database schema to handle relational clinic infrastructure efficiently.", "tags": ["mysql", "database-design", "normalization", "sql"]}
+      ]
+    },
+    {
+      "id": "ai-summarizer",
+      "name": "AI Text Summarizer – Full-Stack AI Web App",
+      "stack": ["Node.js", "Express", "Gemini API", "HTML/CSS/JS", "Vercel"],
+      "links": {"demo": "", "github": "https://github.com/Shohilc/ai-text-processor"},
+      "bullets": [
+        {"id": "ai1", "text": "Built and deployed a full-stack summarization app integrating the Gemini API for real-time text processing.", "tags": ["ai", "gemini-api", "llm-integration", "full-stack"]},
+        {"id": "ai2", "text": "Resolved production deployment issues including environment configuration, static asset routing, and API integration.", "tags": ["deployment", "devops", "debugging", "vercel"]},
+        {"id": "ai3", "text": "Designed a responsive vanilla JS frontend consuming a custom Express backend REST API.", "tags": ["javascript", "frontend", "rest-api"]}
+      ]
+    }
+  ],
+  "certifications": [
+    {"name": "Full Stack Generative and Agentic AI with Python", "provider": "Udemy (Hitesh Choudhary, Piyush Garg)", "date": "Jul 2026"},
+    {"name": "ReactJs – The Complete ReactJs Course for Beginners", "provider": "Udemy (Sara Academy)", "date": "Oct 2025"},
+    {"name": "Java Training Crash Course for Java Beginners", "provider": "Udemy (Crunch Coding Institute)", "date": "Sep 2024"}
+  ],
+  "skills": {
+    "languages_fullstack": ["Java", "JavaScript (ES6+)", "C", "C++", "SQL", "HTML5", "CSS3", "Node.js", "Express.js", "RESTful APIs", "React.js (18+)", "Vite"],
+    "databases_infra": ["MySQL", "MongoDB (Mongoose)", "PostgreSQL", "Render", "AWS Amplify/S3", "JWT", "OAuth"],
+    "tools_devops": ["Git/GitHub", "Postman", "IntelliJ IDEA", "CI/CD Pipelines", "AWS/Azure Fundamentals"],
+    "coursework": ["Data Structures & Algorithms", "DBMS", "Operating Systems", "Computer Networks", "Generative AI"],
+    "ai_methodologies": ["Claude", "GitHub Copilot", "Agile/Scrum", "Application Error Logging & Observability", "RBAC"]
+  }
+}

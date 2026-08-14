@@ -1,0 +1,77 @@
+{
+  "tailored_summary": "2026 CS graduate and Full Stack Intern experienced in React, JavaScript (ES6+), and responsive UI development. Skilled in component state management, RESTful API consumption, and Git version control.",
+  "skill_order": {
+    "languages_fullstack": [
+      "JavaScript (ES6+)",
+      "React.js (18+)",
+      "HTML5",
+      "CSS3",
+      "Node.js",
+      "Express.js",
+      "RESTful APIs",
+      "Vite",
+      "Java",
+      "SQL",
+      "C",
+      "C++"
+    ],
+    "databases_infra": [
+      "MongoDB (Mongoose)",
+      "MySQL",
+      "PostgreSQL",
+      "Render",
+      "AWS Amplify/S3",
+      "JWT",
+      "OAuth"
+    ],
+    "tools_devops": [
+      "Git/GitHub",
+      "Postman",
+      "CI/CD Pipelines",
+      "IntelliJ IDEA",
+      "AWS/Azure Fundamentals"
+    ],
+    "coursework": [
+      "Data Structures & Algorithms",
+      "DBMS",
+      "Operating Systems",
+      "Computer Networks",
+      "Generative AI"
+    ],
+    "ai_methodologies": [
+      "Agile/Scrum",
+      "Claude",
+      "GitHub Copilot",
+      "Application Error Logging & Observability",
+      "RBAC"
+    ]
+  },
+  "project_order": [
+    "hireware",
+    "ai-summarizer",
+    "hospira"
+  ],
+  "bullet_rewrites": {
+    "kn2": "Implemented backend RESTful APIs using Node.js and Express with JSON request validation and structured error handling.",
+    "kn3": "Developed responsive UI components using React.js and Tailwind CSS with modern component state and data flow design.",
+    "ai3": "Designed a responsive frontend using JavaScript (ES6+) DOM manipulation to consume custom Express REST API endpoints.",
+    "hw3": "Integrated JWT and Google OAuth authentication for secure user access, session management, and API protection."
+  },
+  "match_score": 92,
+  "matched_keywords": [
+    "2026 graduate",
+    "HTML5",
+    "CSS3",
+    "JavaScript (ES6+)",
+    "React.js",
+    "RESTful APIs",
+    "JSON",
+    "Git/GitHub",
+    "Responsive design",
+    "Agile/Scrum"
+  ],
+  "gaps": [
+    "No explicit mention of web accessibility standards (ARIA/WCAG) or cross-browser compatibility optimization tools."
+  ],
+  "recommendation": "Shohil is a strong match for this 2026 graduate role, meeting all core requirements across React, JavaScript, HTML/CSS, REST APIs, and Git. In a cover note, he should emphasize his end-to-end ownership of projects like HireWare and Hospira alongside his component-driven frontend experience."
+}

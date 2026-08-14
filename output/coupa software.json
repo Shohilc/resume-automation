@@ -1,0 +1,77 @@
+{
+  "tailored_summary": "Computer Science student with hands-on experience building REST APIs and interactive frontends using React, Java, and MySQL. Skilled in object-oriented principles, relational database design, and modern web application development.",
+  "skill_order": {
+    "languages_fullstack": [
+      "Java",
+      "JavaScript (ES6+)",
+      "React.js (18+)",
+      "RESTful APIs",
+      "Node.js",
+      "Express.js",
+      "SQL",
+      "CSS3",
+      "HTML5",
+      "C++",
+      "C",
+      "Vite"
+    ],
+    "databases_infra": [
+      "MySQL",
+      "PostgreSQL",
+      "MongoDB (Mongoose)",
+      "JWT",
+      "OAuth",
+      "Render",
+      "AWS Amplify/S3"
+    ],
+    "tools_devops": [
+      "Git/GitHub",
+      "Postman",
+      "IntelliJ IDEA",
+      "CI/CD Pipelines",
+      "AWS/Azure Fundamentals"
+    ],
+    "coursework": [
+      "Data Structures & Algorithms",
+      "DBMS",
+      "Operating Systems",
+      "Computer Networks",
+      "Generative AI"
+    ],
+    "ai_methodologies": [
+      "Agile/Scrum",
+      "RBAC",
+      "Application Error Logging & Observability",
+      "Claude",
+      "GitHub Copilot"
+    ]
+  },
+  "project_order": [
+    "hospira",
+    "hireware",
+    "ai-summarizer"
+  ],
+  "bullet_rewrites": {
+    "kn2": "Implemented structured RESTful APIs using Node.js and Express with integrated request validation and error handling.",
+    "kn3": "Developed responsive UI components using React.js and CSS, focusing on reusable modular layout designs.",
+    "hp1": "Engineered a full-stack clinical application with React, Express, and MySQL to manage scheduling and user workflows.",
+    "hp3": "Architected a normalized MySQL database schema to manage relational data efficiently and ensure query consistency."
+  },
+  "match_score": 40,
+  "matched_keywords": [
+    "Bachelor’s Degree in Computer Science",
+    "Java",
+    "REST APIs",
+    "React.js",
+    "CSS",
+    "MySQL",
+    "DBMS",
+    "Agile/Scrum"
+  ],
+  "gaps": [
+    "2+ years of professional software development experience in Java",
+    "Microservices architecture experience",
+    "Demonstrated database performance tuning and optimization experience"
+  ],
+  "recommendation": "The match score is capped at 40 because the position explicitly requires 2+ years of professional software development experience in Java, whereas Shohil is a graduating student with primary project and internship experience in full-stack JavaScript (MERN stack). While Shohil possesses the required CS degree and foundational skills in Java, React.js, REST APIs, and MySQL, this mid-level requirement makes callback odds lower. If submitting an application, highlight strong core OOP/Java coursework, experience with MySQL schemas, and full-stack API design in a brief cover letter."
+}

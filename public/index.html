@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand-mark">RT</span>
+        <span class="brand-name">Resume Tailor</span>
+      </div>
+
+      <div class="panel">
+        <label class="field-label" for="jobName">Job name</label>
+        <input id="jobName" type="text" placeholder="e.g. accenture-web-dev" />
+
+        <label class="field-label" for="jd">Job description</label>
+        <textarea id="jd" placeholder="Paste the full job description here..."></textarea>
+
+        <button id="tailorBtn" class="primary-btn">
+          <span id="tailorBtnText">Tailor resume</span>
+        </button>
+        <div id="statusMsg" class="status-msg"></div>
+      </div>
+
+      <div class="panel">
+        <div class="field-label">Past jobs</div>
+        <div id="jobList" class="job-list"></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <div class="main-header">
+        <div class="tabs">
+          <button class="tab active" data-tab="preview">Preview</button>
+          <button class="tab" data-tab="analysis">Match analysis</button>
+        </div>
+        <div class="header-actions">
+          <button id="themeToggleBtn" class="theme-toggle-btn" title="Toggle Light / Dark mode">
+            <span id="themeIcon">🌙</span>
+            <span id="themeLabel">Dark</span>
+          </button>
+          <span id="lintBadge" class="badge"></span>
+          <button id="exportPdfBtn" class="secondary-btn" disabled>Export PDF</button>
+        </div>
+      </div>
+
+      <div id="emptyState" class="empty-state">
+        <p>Paste a job description on the left and click <strong>Tailor resume</strong> to generate a tailored, ATS-checked resume.</p>
+      </div>
+
+      <div id="previewTab" class="tab-content" style="display:none;">
+        <div id="resumePreview" class="resume-preview"></div>
+      </div>
+
+      <div id="analysisTab" class="tab-content" style="display:none;">
+        <div class="analysis">
+          <div class="score-block">
+            <div class="score-number" id="scoreNumber">–</div>
+            <div class="score-label">Match score</div>
+          </div>
+
+          <div class="analysis-section">
+            <h3>Matched keywords</h3>
+            <div id="matchedKeywords" class="chip-row"></div>
+          </div>
+
+          <div class="analysis-section">
+            <h3>Gaps — be honest with yourself</h3>
+            <ul id="gapsList" class="gaps-list"></ul>
+          </div>
+
+          <div class="analysis-section">
+            <h3>Recommendation</h3>
+            <p id="recommendationText"></p>
+          </div>
+
+          <div class="analysis-section">
+            <h3>ATS lint report</h3>
+            <div id="lintReport"></div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
