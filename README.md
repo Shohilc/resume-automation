@@ -1,81 +1,132 @@
-# Resume Tailoring Automation — Phase 1 + Web UI
+# 📄 Resume Tailoring Automation System
 
-Human-in-the-loop resume tailoring. This does NOT auto-submit anywhere yet —
-it produces a tailored, ATS-safe resume per job in seconds, which you then
-review and apply with manually (or we wire up semi-automated apply in Phase 2).
+> **Human-in-the-Loop Resume Tailoring & ATS Optimization Tool powered by AI (Gemini API)**
 
-Two ways to use it: the **web UI** (recommended — paste JD, see live preview,
-export PDF with one click) or the **CLI scripts** (same engine, terminal-only).
+An intelligent, ATS-compliant resume tailoring tool with a built-in Web Interface and CLI scripts. It analyzes job descriptions against your verified base resume data, reorders skills and projects, rewrites bullet points to match job terminology without fabricating facts, scores matches, and highlights skill gaps.
 
-## Setup
+---
 
-1. Requires Node.js 18+ (has native `fetch`).
-2. Get a **free** Gemini API key — no credit card required:
-   - Go to https://aistudio.google.com/apikey
-   - Sign in with your Google account, click "Create API key"
-   - Copy the key (starts with `AIza...`)
-   - Free tier: ~10 requests/minute, 250 requests/day on Gemini 3.6 Flash —
-     more than enough for tailoring a resume per job application.
-3. Set it as an environment variable:
-   ```
-   export GEMINI_API_KEY=AIza...
-   ```
-   (On Windows PowerShell: `$env:GEMINI_API_KEY="AIza..."`)
-4. Install dependencies:
-   ```
-   npm install
-   ```
+## 📌 Features
 
-## Resume Configuration (Converting Your Resume to JSON)
+- 🎯 **ATS-Safe Resume Tailoring**: Reorders and rephrases your real experience to match target Job Descriptions (JDs) without lying or fabricating credentials.
+- 📊 **Match Analysis & Gap Detection**: Computes a match score (0-100), lists matched keywords, and identifies missing "must-have" skills honestly.
+- 🖥️ **Interactive Web UI**: Paste job descriptions, preview formatted resumes live, check ATS compliance badges, and export print-ready PDFs.
+- ⚡ **Automated Single-Page Constraint**: Ensures tailored resumes fit strictly on a single 1-page document without overflow.
+- 📁 **JSON Resume Storage**: Maintains a single source-of-truth (`data/base_resume.json`) for your career history.
+- 🛠️ **CLI Utility Scripts**: Terminal alternative for scripting and batch resume tailoring.
 
-Before tailoring resumes, you must populate your base resume in `data/base_resume.json`. This file acts as your source of truth.
+---
 
-### How to Convert Your Resume into JSON Format
+## 📋 Table of Contents
 
-1. Open `data/base_resume.json`.
-2. Enter your personal details, summary, education, work experience, projects, certifications, and technical skills using the JSON schema shown below.
-3. Each experience and project bullet must have a unique `id` (e.g. `"exp1_b1"`, `"proj1_b1"`).
+1. [Prerequisites](#-prerequisites)
+2. [Installation & Setup](#-installation--setup)
+3. [Step 1: Get a Gemini API Key](#step-1-get-a-gemini-api-key)
+4. [Step 2: Convert Your Resume to JSON](#step-2-convert-your-resume-to-json)
+5. [Running Locally](#-running-locally)
+   - [Option A: Web UI (Recommended)](#option-a-web-ui-recommended)
+   - [Option B: CLI Scripts](#option-b-cli-scripts)
+6. [Folder Structure](#-folder-structure)
+7. [Ethical Boundaries & Guardrails](#-ethical-boundaries--guardrails)
 
-> **Tip: Convert your resume with AI**  
-> Copy and paste your existing plain text resume into ChatGPT, Gemini, or Claude along with the following prompt to generate your `base_resume.json` automatically:
->
-> *"Please convert my resume text into the exact JSON format below. Do not invent any metrics or experience not in my text. Assign unique string IDs to each bullet point."*
+---
+
+## 🔧 Prerequisites
+
+- **Node.js**: Version 18.0 or higher (uses native `fetch`).
+- **Gemini API Key**: Free tier from Google AI Studio.
+
+---
+
+## 🚀 Installation & Setup
+
+### 1. Clone the Repository
+```bash
+git clone https://github.com/Shohilc/resume-automation.git
+cd resume-automation
+```
+
+### 2. Install Dependencies
+```bash
+npm install
+```
+
+### 3. Step 1: Get a Gemini API Key
+1. Go to [Google AI Studio](https://aistudio.google.com/apikey).
+2. Sign in with your Google account and click **Create API key**.
+3. Copy your API key (starts with `AIza...`).
+
+#### Set Environment Variable:
+
+- **Linux / macOS**:
+  ```bash
+  export GEMINI_API_KEY="your_api_key_here"
+  ```
+
+- **Windows (PowerShell)**:
+  ```powershell
+  $env:GEMINI_API_KEY="your_api_key_here"
+  ```
+
+- **Windows (Command Prompt)**:
+  ```cmd
+  set GEMINI_API_KEY="your_api_key_here"
+  ```
+
+- **`.env` File (Optional)**:
+  Create a `.env` file in the project root:
+  ```env
+  GEMINI_API_KEY="your_api_key_here"
+  ```
+
+---
+
+## 📝 Step 2: Convert Your Resume to JSON
+
+Your base resume lives in `data/base_resume.json`. This acts as your source of truth.
+
+### Converting Your Resume with AI (Quickest Method)
+
+Copy your existing resume text and paste it into **ChatGPT**, **Gemini**, or **Claude** along with the prompt below:
+
+> **Prompt to copy into AI:**  
+> *"Convert my resume text into the exact JSON format below. Do not invent metrics or experience not in my text. Assign unique string IDs to each bullet point."*
 
 ```json
 {
   "personal": {
     "name": "Your Full Name",
-    "location": "City, Country",
+    "location": "City, State, Country",
     "phone": "+1-234-567-8900",
     "email": "your.email@example.com",
     "linkedin": "linkedin.com/in/yourprofile",
     "github": "github.com/yourusername"
   },
   "summary": {
-    "base": "Your professional summary (2 sentences).",
+    "base": "Your base 2-sentence summary...",
     "tags": ["full-stack", "react", "node"]
   },
   "education": [
     {
-      "degree": "Degree Name",
-      "institution": "University / College",
-      "dates": "Start – End Date",
-      "detail": "CGPA or Honors",
+      "degree": "Bachelor of Engineering in Computer Science",
+      "institution": "University Name",
+      "dates": "Dec 2022 – May 2026",
+      "detail": "CGPA: 8.5 / 10",
       "location": "City, Country"
     }
   ],
   "experience": [
     {
       "id": "exp1",
-      "title": "Job Title",
-      "org": "Company / Organization",
+      "title": "Software Engineer Intern",
+      "org": "Company Name",
       "location": "City, Country",
-      "dates": "Start – End Date",
+      "dates": "Jan 2025 – Present",
       "bullets": [
         {
           "id": "exp1_b1",
-          "text": "Detailed impact bullet point...",
-          "tags": ["react", "api"]
+          "text": "Accomplished X by building Y using Z technology.",
+          "tags": ["react", "node", "api"]
         }
       ]
     }
@@ -83,107 +134,107 @@ Before tailoring resumes, you must populate your base resume in `data/base_resum
   "projects": [
     {
       "id": "proj1",
-      "name": "Project Title",
+      "name": "Project Name",
       "stack": ["React", "Node.js", "MongoDB"],
       "links": { "demo": "https://demo.com", "github": "https://github.com/repo" },
       "bullets": [
         {
           "id": "proj1_b1",
-          "text": "Key feature or technical accomplishment...",
-          "tags": ["mongodb", "express"]
+          "text": "Built SaaS application aggregating data from 5 APIs.",
+          "tags": ["saas", "mongodb"]
         }
       ]
     }
   ],
   "certifications": [
     {
-      "name": "Certification Name",
-      "provider": "Provider / Platform",
-      "date": "Month Year"
+      "name": "Generative AI Certification",
+      "provider": "Platform / Academy",
+      "date": "Jul 2025"
     }
   ],
   "skills": {
-    "languages_fullstack": ["JavaScript", "Python", "HTML/CSS"],
-    "databases_infra": ["MongoDB", "PostgreSQL", "AWS"],
+    "languages_fullstack": ["JavaScript", "Python", "Node.js", "React.js"],
+    "databases_infra": ["MongoDB", "MySQL", "PostgreSQL", "AWS"],
     "tools_devops": ["Git", "Docker", "Postman"],
-    "coursework": ["Data Structures", "Algorithms"],
-    "ai_methodologies": ["Agile", "LLM Integration"]
+    "coursework": ["Data Structures", "Algorithms", "DBMS"],
+    "ai_methodologies": ["Agile/Scrum", "Prompt Engineering"]
   }
 }
 ```
 
-## Using the Web UI
+Save the output to `data/base_resume.json`.
 
-```
+---
+
+## 💻 Running Locally
+
+### Option A: Web UI (Recommended)
+
+Start the Web UI local server:
+```bash
 npm start
 ```
-Then open **http://localhost:4321** in your browser.
+Or:
+```bash
+node server.js
+```
 
-- Paste a job name + full job description on the left, click **Tailor resume**
-- Preview tab shows the formatted resume live
-- Match analysis tab shows score, matched keywords, honest gaps, and a
-  recommendation on whether to apply
-- Green/red badge at top shows ATS lint status at a glance
-- **Export PDF** button downloads a print-ready PDF of the tailored resume
-- Past jobs are listed in the sidebar — click any to reload that version
+1. Open **[http://localhost:4321](http://localhost:4321)** in your browser.
+2. Enter a **Company / Job Name** and paste the full **Job Description (JD)**.
+3. Click **Tailor Resume**.
+4. View the tailored resume preview, inspect match score and gaps in the **Match Analysis** tab, and click **Export PDF** to download a print-ready resume.
 
-The server keeps running in your terminal; close it with `Ctrl+C` when done.
+---
 
-## Folder structure
+### Option B: CLI Scripts
+
+Alternatively, run the tailoring workflow via terminal scripts:
+
+1. Save the job description into a text file, e.g. `jd_company.txt`.
+2. **Tailor Resume**:
+   ```bash
+   node scripts/tailor.js jd_company.txt company_name
+   ```
+   *(Generates tailoring JSON in `output/company_name.json`)*
+
+3. **Render Text Version**:
+   ```bash
+   node scripts/render.js company_name
+   ```
+   *(Generates text resume in `output/company_name_resume.txt`)*
+
+4. **Lint for ATS Compliance**:
+   ```bash
+   node scripts/ats-lint.js output/company_name_resume.txt
+   ```
+
+---
+
+## 📂 Folder Structure
 
 ```
 resume-automation/
-├── server.js                    ← web UI backend (npm start)
-├── public/                      ← web UI frontend (HTML/CSS/JS)
+├── server.js                    ← Web UI backend server (npm start)
+├── public/                      ← Web UI frontend assets (HTML, CSS, JS)
+│   ├── index.html
+│   ├── style.css
+│   └── app.js
 ├── lib/
-│   └── resumeEngine.js          ← shared tailoring/render/lint logic
+│   └── resumeEngine.js          ← Core tailoring, rendering & ATS linting logic
 ├── data/
-│   └── base_resume.json         ← your source-of-truth resume (edit as you gain experience)
-├── scripts/                     ← CLI alternative to the web UI
+│   └── base_resume.json         ← Source-of-truth base resume data
+├── scripts/                     ← CLI alternative commands
 │   ├── tailor.js
 │   ├── render.js
 │   └── ats-lint.js
-└── output/                      ← generated per-job outputs land here
+└── output/                      ← Per-job generated output directory (.gitignore protected)
 ```
 
-## CLI workflow (alternative to the web UI, per job)
+---
 
-1. Save the job description into a text file, e.g. `jd_accenture.txt`
-2. Run the tailoring engine:
-   ```
-   node scripts/tailor.js jd_accenture.txt accenture
-   ```
-   This prints a match score, matched keywords, gaps, and a recommendation.
-   Full output saved to `output/accenture.json`.
+## 🛡️ Ethical Boundaries & Guardrails
 
-3. Render the tailored resume as text:
-   ```
-   node scripts/render.js accenture
-   ```
-   Saved to `output/accenture_resume.txt`.
-
-4. Lint it before touching any application:
-   ```
-   node scripts/ats-lint.js output/accenture_resume.txt
-   ```
-
-5. Review the text output yourself — check nothing is misrepresented — then
-   convert to your PDF template (reuse your LaTeX template, or ask Claude to
-   generate a formatted PDF/DOCX from the text).
-
-6. Apply manually on Naukri/Indeed with the tailored resume + the
-   recommendation notes as your cover-note starting point.
-
-## What this deliberately does NOT do
-
-- Does not auto-submit applications on Naukri (violates their ToS, and your
-  past 400+ zero-shortlist run shows why unreviewed bulk submission is risky).
-- Does not fabricate skills or experience — the tailoring prompt is
-  constrained to reordering/rephrasing only, and reports gaps honestly.
-
-## Next phases (once this is working well for you)
-
-- **Phase 2**: PDF/DOCX auto-render from tailored JSON (skip manual copy-paste)
-- **Phase 3**: Job discovery via Indeed/other APIs feeding JDs in automatically
-- **Phase 4**: Review dashboard (web UI) showing a queue of tailored jobs
-- **Phase 5**: Semi-automated apply — pre-filled browser session you approve per job
+- **Zero Fabrication**: The prompt constraints enforce that no unverified skills, metrics, or roles are invented.
+- **Honest Gap Reporting**: Missing mandatory skills are clearly flagged in the gap analysis.
+- **Human-in-the-Loop**: Designed for manual review and single-click export, respecting job platform Terms of Service.
