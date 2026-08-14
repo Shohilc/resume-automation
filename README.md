@@ -26,6 +26,92 @@ export PDF with one click) or the **CLI scripts** (same engine, terminal-only).
    npm install
    ```
 
+## Resume Configuration (Converting Your Resume to JSON)
+
+Before tailoring resumes, you must populate your base resume in `data/base_resume.json`. This file acts as your source of truth.
+
+### How to Convert Your Resume into JSON Format
+
+1. Open `data/base_resume.json`.
+2. Enter your personal details, summary, education, work experience, projects, certifications, and technical skills using the JSON schema shown below.
+3. Each experience and project bullet must have a unique `id` (e.g. `"exp1_b1"`, `"proj1_b1"`).
+
+> **Tip: Convert your resume with AI**  
+> Copy and paste your existing plain text resume into ChatGPT, Gemini, or Claude along with the following prompt to generate your `base_resume.json` automatically:
+>
+> *"Please convert my resume text into the exact JSON format below. Do not invent any metrics or experience not in my text. Assign unique string IDs to each bullet point."*
+
+```json
+{
+  "personal": {
+    "name": "Your Full Name",
+    "location": "City, Country",
+    "phone": "+1-234-567-8900",
+    "email": "your.email@example.com",
+    "linkedin": "linkedin.com/in/yourprofile",
+    "github": "github.com/yourusername"
+  },
+  "summary": {
+    "base": "Your professional summary (2 sentences).",
+    "tags": ["full-stack", "react", "node"]
+  },
+  "education": [
+    {
+      "degree": "Degree Name",
+      "institution": "University / College",
+      "dates": "Start – End Date",
+      "detail": "CGPA or Honors",
+      "location": "City, Country"
+    }
+  ],
+  "experience": [
+    {
+      "id": "exp1",
+      "title": "Job Title",
+      "org": "Company / Organization",
+      "location": "City, Country",
+      "dates": "Start – End Date",
+      "bullets": [
+        {
+          "id": "exp1_b1",
+          "text": "Detailed impact bullet point...",
+          "tags": ["react", "api"]
+        }
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "id": "proj1",
+      "name": "Project Title",
+      "stack": ["React", "Node.js", "MongoDB"],
+      "links": { "demo": "https://demo.com", "github": "https://github.com/repo" },
+      "bullets": [
+        {
+          "id": "proj1_b1",
+          "text": "Key feature or technical accomplishment...",
+          "tags": ["mongodb", "express"]
+        }
+      ]
+    }
+  ],
+  "certifications": [
+    {
+      "name": "Certification Name",
+      "provider": "Provider / Platform",
+      "date": "Month Year"
+    }
+  ],
+  "skills": {
+    "languages_fullstack": ["JavaScript", "Python", "HTML/CSS"],
+    "databases_infra": ["MongoDB", "PostgreSQL", "AWS"],
+    "tools_devops": ["Git", "Docker", "Postman"],
+    "coursework": ["Data Structures", "Algorithms"],
+    "ai_methodologies": ["Agile", "LLM Integration"]
+  }
+}
+```
+
 ## Using the Web UI
 
 ```
